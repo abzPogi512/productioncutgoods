@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172554"><title>Cut Goods Inventory</title><link rel="stylesheet" href="styles.css"></head>
+<body><header><div class="wrap"><small>WAREHOUSE INVENTORY</small><h1>Cut Goods Inventory</h1><p>Product lookup and bundle quantity recording</p></div></header><main>
+<section class="panel"><div class="head"><h2>01 · Inventory session</h2><span id="sessionStatus">Not started</span></div>
+<div id="sessionSetup" class="grid"><label>Person scanning<input id="scannedByInput" placeholder="Enter person's name"></label><label>Auditor<input id="auditorInput" placeholder="Enter auditor's name"></label><button id="startSessionBtn" class="primary wide">Start Inventory Session</button></div>
+<div id="sessionActive" class="grid hidden"><div class="info"><small>Person scanning</small><b id="activeScanner"></b></div><div class="info"><small>Auditor</small><b id="activeAuditor"></b></div><div class="info wide"><small>Session ID</small><b id="activeSession"></b></div><button id="closeSessionBtn" class="danger wide">Close Inventory Session</button></div></section>
+
+<section class="panel"><h2>02 · Find product</h2><p>Enter the autonumber from Product Master. Barcode scanning has been removed.</p><div class="search"><input id="autonumberInput" placeholder="Enter autonumber"><button id="lookupBtn" class="primary">Find Product</button></div><div id="message" role="status"></div></section>
+
+<section class="panel"><h2>03 · Product information</h2>
+<p id="emptyProduct">Find a product by autonumber, or choose Manual Entry if it is not in Product Master / no barcode label is available.</p>
+<div id="productDetails" class="grid hidden">
+<label>Autonumber<input id="pAutonumber" placeholder="Enter autonumber"></label>
+<label>JO Number<input id="pJonumber" placeholder="Enter JO number"></label>
+<label>Style<input id="pStyle" placeholder="Enter style"></label>
+<label>Bundle Number<input id="pBundleNumber" placeholder="Enter bundle number"></label>
+<label>Master Quantity<input id="pQuantity" type="number" min="0" step="any" placeholder="Enter master quantity"></label>
+<label>Size<input id="pSize" placeholder="Enter size"></label>
+<label>Color<input id="pColor" placeholder="Enter color"></label>
+<label>Unit<input id="pUnit" placeholder="Enter unit"></label>
+<label>CO Number<input id="pConumber" placeholder="Enter CO number"></label>
+</div>
+<div class="actions">
+<button id="manualEntryBtn" class="secondary wide" type="button">Enter Product Information Manually</button>
+</div>
+</section>
+
+<section class="panel"><h2>04 · Inventory count</h2><div class="grid"><label>Actual quantity (pieces)<input id="actualQuantity" type="number" min="0" step="1" placeholder="Enter counted pieces"></label><label>Category<select id="category"><option value="">Select category</option><option>Preprocess</option><option>Preparatory</option><option>Finished Goods</option><option>Others</option></select></label><label>Line<input id="line" placeholder="Production line"></label><label class="wide">Remarks (optional)<textarea id="remarks" rows="2"></textarea></label><button id="saveBtn" class="primary wide" disabled>Save Inventory Count</button></div></section>
+
+<section class="panel"><h2>05 · Auditor records</h2><p>View records associated with the active auditor.</p><button id="recordsBtn" class="secondary wide">View My Auditor Records</button><div id="recordsArea"></div></section><footer>Cut Goods Inventory System</footer></main><script src="app.js"></script></body></html>
